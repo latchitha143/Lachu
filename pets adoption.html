@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paws & Hearts Pet Adoption Center</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-image: url('https://images.pexels.com/photos/3687770/pexels-photo-3687770.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+    /* Background overlay for better readability */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(26, 26, 26, 0.75);
+      z-index: -1;
+    }
+
+    header {
+      background: rgba(35, 35, 59, 0.8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      box-sizing: border-box;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+    .logo-box {
+      background: linear-gradient(45deg, #ff5ca4, #ffbb43);
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      font-weight: bold;
+      font-size: 28px;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-right: 14px;
+      user-select: none;
+    }
+    h1 {
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin: 0;
+      color: white;
+    }
+    nav {
+      font-size: 1rem;
+      color: #ccc;
+      user-select: none;
+    }
+    .subtitle {
+      color: #c26cc9;
+      font-size: 1rem;
+      margin-top: 40px;
+      text-align: center;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .main-title {
+      font-weight: 800;
+      font-size: 3rem;
+      text-align: center;
+      margin: 10px 0 20px;
+      background: linear-gradient(75deg, #ff62ce, #ffe743);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      user-select: none;
+    }
+    .description {
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 24px;
+      color: #ddd;
+      font-size: 1.1rem;
+      line-height: 1.4;
+      user-select: none;
+    }
+    .buttons {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .btn, .btn-secondary {
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 12px 32px;
+      border-radius: 14px;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.2s ease;
+      user-select: none;
+      margin: 0 12px;
+    }
+    .btn {
+      background: linear-gradient(90deg, #e34df7, #ff6b6b);
+      color: white;
+    }
+    .btn:hover {
+      background: linear-gradient(90deg, #d63bf3, #ff5566);
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 2.5px solid #ff5ca4;
+      color: #ff5ca4;
+    }
+    .btn-secondary:hover {
+      background: #ff5ca4;
+      color: white;
+    }
+    section {
+      max-width: 960px;
+      margin: 0 auto 72px;
+      padding: 0 20px;
+      box-sizing: border-box;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: 2rem;
+      margin-bottom: 28px;
+      user-select: none;
+      text-align: center;
+    }
+    .pet-cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+    .pet-card {
+      background: #222235cc; /* slightly transparent to see background */
+      border-radius: 18px;
+      width: 280px;
+      box-shadow: 0 6px 24px #110d239a;
+      padding: 22px;
+      box-sizing: border-box;
+      text-align: left;
+      color: #eee;
+      user-select: none;
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pet-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px #110d239e;
+    }
+    .pet-title {
+      font-weight: 800;
+      font-size: 1.3rem;
+      margin: 10px 0 8px;
+      text-align: center;
+    }
+    .pet-info {
+      font-size: 1rem;
+      color: #bbb;
+      line-height: 1.3;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .adopt-btn {
+      background: linear-gradient(90deg, #ff5ca4, #ffbb43);
+      border: none;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      font-size: 1.1rem;
+      width: 100%;
+      user-select: none;
+      transition: background 0.2s ease;
+    }
+    .adopt-btn:hover {
+      background: linear-gradient(90deg, #ff75bd, #ffd36d);
+    }
+    footer {
+      text-align: center;
+      font-size: 1.05rem;
+      color: #e8bff6;
+      margin-bottom: 64px;
+      user-select: none;
+    }
+    @media (max-width: 700px) {
+      .pet-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+      .pet-card {
+        width: 90%;
+      }
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.75);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+    .modal-content {
+      background-color: #222235;
+      margin: 10% auto;
+      border-radius: 20px;
+      padding: 25px 40px;
+      width: 350px;
+      box-shadow: 0 12px 30px #ff5ca455;
+      color: #fff;
+      font-size: 1.1rem;
+      position: relative;
+      user-select: none;
+    }
+    .modal h3 {
+      margin-top: 0;
+      font-weight: 800;
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+      background: linear-gradient(75deg, #ff62ce, #ffe743);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .close-btn {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #ff5ca4;
+      cursor: pointer;
+    }
+    form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 8px 10px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      background: #33334d;
+      color: #fff;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+    form button {
+      width: 100%;
+      padding: 12px 0;
+      background: linear-gradient(90deg, #ff5ca4, #ffbb43);
+      border: none;
+      border-radius: 14px;
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    form button:hover {
+      background: linear-gradient(90deg, #ff75bd, #ffd36d);
+    }
+    .success-message {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #a9ffaa;
+      margin-top: 20px;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-box">PH</div>
+      <h1>Paws & Hearts</h1>
+    </div>
+    <nav>Adopt | About | Contact</nav>
+  </header>
+
+  <section>
+    <div class="subtitle">New friends. Limited time arrivals!</div>
+    <h1 class="main-title">Paws & Hearts Pet Adoption Center</h1>
+    <p class="description">
+      Find your perfect companion. Browse our featured pets, discover their unique personality, and give a loving home to a furry friend in need!
+    </p>
+    <div class="buttons">
+      <button class="btn">Adopt Now</button>
+      <button class="btn-secondary">Learn More</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Featured Pets</h2>
+    <div class="pet-cards">
+      <div class="pet-card" data-pet="Milo">
+        <div class="pet-title">Milo</div>
+        <div class="pet-info">Breed: Tabby<br />Age: 2 years<br />Playful & affectionate</div>
+        <button class="adopt-btn">Adopt</button>
+      </div>
+      <div class="pet-card" data-pet="Bella">
+        <div class="pet-title">Bella</div>
+        <div class="pet-info">Breed: Labrador<br />Age: 3 years<br />Loves cuddles & walks</div>
+        <button class="adopt-btn">Adopt</button>
+      </div>
+      <div class="pet-card" data-pet="Simba">
+        <div class="pet-title">Simba</div>
+        <div class="pet-info">Breed: Persian<br />Age: 1 year<br />Very gentle & sweet</div>
+        <button class="adopt-btn">Adopt</button>
+      </div>
+      <div class="pet-card" data-pet="Max">
+        <div class="pet-title">Max</div>
+        <div class="pet-info">Breed: Golden Retriever<br />Age: 4 years<br />Friendly and playful</div>
+        <button class="adopt-btn">Adopt</button>
+      </div>
+      <div class="pet-card" data-pet="Luna">
+        <div class="pet-title">Luna</div>
+        <div class="pet-info">Breed: Siamese Cat<br />Age: 3 years<br />Curious and affectionate</div>
+        <button class="adopt-btn">Adopt</button>
+      </div>
+      <div class="pet-card" data-pet="Toby">
+        <div class="pet-title">Toby</div>
+        <div class="pet-info">Breed: Toy Poodle<br />Age: 1 year<br />Lively and intelligent</div>
+        <button class="adopt-btn">Adopt</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal for Adoption Form -->
+  <div id="adoptModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="modalClose">&times;</span>
+      <h3>Adopt <span id="petName">Pet</span></h3>
+      <form id="adoptForm">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="email">Gmail</label>
+        <input type="email" id="email" name="email" placeholder="example@gmail.com" pattern=".+@gmail\.com" required />
+
+        <label for="phone">Mobile Number</label>
+        <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="1234567890" required />
+
+        <label for="address">Address</label>
+        <textarea id="address" name="address" rows="3" required></textarea>
+
+        <button type="submit">Submit Application</button>
+      </form>
+      <div class="success-message" id="successMessage" style="display:none;">
+        Your application has been sent successfully!
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Paws & Hearts — Crafted with love.
+  </footer>
+
+  <script>
+    const modal = document.getElementById('adoptModal');
+    const modalClose = document.getElementById('modalClose');
+    const petNameSpan = document.getElementById('petName');
+    const adoptForm = document.getElementById('adoptForm');
+    const successMessage = document.getElementById('successMessage');
+
+    document.querySelectorAll('.adopt-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const petCard = button.closest('.pet-card');
+        const petName = petCard.getAttribute('data-pet') || 'Pet';
+        petNameSpan.textContent = petName;
+        successMessage.style.display = 'none';
+        adoptForm.style.display = 'block';
+        adoptForm.reset();
+        modal.style.display = 'block';
+      });
+    });
+
+    modalClose.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (event) => {
+      if (event.target == modal) {
+        modal.style.display = 'none';
+      }
+    });
+
+    adoptForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Simulate successful submission
+      adoptForm.style.display = 'none';
+      successMessage.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
